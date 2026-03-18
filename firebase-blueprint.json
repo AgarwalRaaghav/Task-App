@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "users": {
+      "title": "User",
+      "description": "A household member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The user's unique ID." },
+        "name": { "type": "string", "description": "The user's display name." },
+        "email": { "type": "string", "description": "The user's email address." },
+        "avatar_url": { "type": "string", "description": "Optional URL to the user's avatar." },
+        "created_at": { "type": "string", "format": "date-time", "description": "When the user joined." }
+      },
+      "required": ["id", "name", "email", "created_at"]
+    },
+    "tasks": {
+      "title": "Task",
+      "description": "A household task.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The task's unique ID." },
+        "title": { "type": "string", "description": "The task's title." },
+        "description": { "type": "string", "description": "Optional details about the task." },
+        "created_by": { "type": "string", "description": "UID of the creator." },
+        "creator_name": { "type": "string", "description": "Name of the creator (denormalized)." },
+        "claimed_by": { "type": "string", "description": "UID of the person who claimed it." },
+        "claimed_name": { "type": "string", "description": "Name of the person who claimed it (denormalized)." },
+        "status": { "type": "string", "enum": ["open", "in_progress", "done"], "description": "Current status." },
+        "created_at": { "type": "string", "format": "date-time", "description": "When the task was created." },
+        "completed_at": { "type": "string", "format": "date-time", "description": "When the task was finished." }
+      },
+      "required": ["id", "title", "created_by", "creator_name", "status", "created_at"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profiles."
+    },
+    "/tasks/{taskId}": {
+      "schema": "tasks",
+      "description": "Shared household tasks."
+    }
+  }
+}

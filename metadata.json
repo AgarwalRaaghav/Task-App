@@ -1,0 +1,5 @@
+{
+  "name": "Household Task Board",
+  "description": "A flat-hierarchy, collaborative task manager for shared households. No admins, no points—just pure utility.",
+  "requestFramePermissions": []
+}
